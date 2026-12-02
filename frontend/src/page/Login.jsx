@@ -29,13 +29,14 @@ function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-        <div className="bg-blue-900 px-6 py-5 text-white">
-          <h1 className="text-2xl font-bold tracking-tight">Login GudangKu</h1>
-          <p className="text-sm text-blue-200 mt-1">
-            Masuk sebagai Pemilik UMKM atau Staf Gudang
-          </p>
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10">
+      <div className="absolute -left-24 -top-24 size-80 rounded-full bg-blue-600/25 blur-3xl" />
+      <div className="absolute -bottom-32 -right-24 size-96 rounded-full bg-cyan-500/15 blur-3xl" />
+      <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl shadow-black/30">
+        <div className="bg-gradient-to-br from-blue-700 to-blue-950 px-7 py-7 text-white">
+          <div className="mb-5 grid size-11 place-items-center rounded-xl bg-white/15 text-xl font-black">G</div>
+          <h1 className="text-2xl font-extrabold tracking-tight">Selamat datang kembali</h1>
+          <p className="mt-1 text-sm text-blue-100">Masuk ke workspace GudangKu</p>
         </div>
 
         <div className="p-6">

@@ -8,10 +8,10 @@ function Navbar({ user }) {
 
   const navItems = [
     { to: '/dashboard', label: 'Dashboard' },
-    { to: '/barang', label: 'Data Barang' },
-    { to: '/supplier', label: 'Data Supplier' },
-    { to: '/transaksi-stok', label: 'Transaksi Stok' },
-    { to: '/pemantauan-stok', label: 'Pemantauan Stok' },
+    { to: '/barang', label: 'Barang' },
+    { to: '/supplier', label: 'Supplier' },
+    { to: '/transaksi-stok', label: 'Transaksi' },
+    { to: '/pemantauan-stok', label: 'Stok' },
     ...(user?.role === 'owner' ? [{ to: '/laporan', label: 'Laporan' }] : []),
   ];
 
@@ -21,62 +21,65 @@ function Navbar({ user }) {
   };
 
   const linkClass = ({ isActive }) =>
-    `px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
+    `relative px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
       isActive
-        ? 'bg-blue-800 text-white shadow-sm'
-        : 'text-blue-100 hover:bg-blue-800/60 hover:text-white'
+        ? 'bg-white/14 text-white'
+        : 'text-blue-100 hover:bg-white/10 hover:text-white'
     }`;
 
   return (
-    <header className="bg-blue-900 text-white shadow-md">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 gap-4">
-          <div className="flex items-center gap-6">
-            <Link to="/dashboard" className="flex flex-col leading-tight">
-              <span className="text-lg font-bold tracking-tight">GudangKu</span>
-              <span className="text-xs text-blue-200 truncate max-w-[180px]">
-                {user?.nama_usaha || 'Sistem Inventori'}
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/95 text-white shadow-lg shadow-slate-950/10 backdrop-blur">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="flex h-[4.5rem] items-center justify-between gap-5">
+          <Link to="/dashboard" className="flex shrink-0 items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-xl bg-blue-500 text-lg font-black text-white shadow-lg shadow-blue-500/25">
+              G
+            </span>
+            <span className="hidden leading-tight sm:block">
+              <span className="block text-[15px] font-extrabold tracking-tight">GudangKu</span>
+              <span className="block max-w-32 truncate text-[11px] text-slate-400">
+                {user?.nama_usaha || 'Inventory workspace'}
               </span>
-            </Link>
+            </span>
+          </Link>
 
-            <nav className="hidden md:flex items-center gap-1">
-              {navItems.map((item) => (
-                <NavLink key={item.to} to={item.to} className={linkClass}>
-                  {item.label}
-                </NavLink>
-              ))}
-            </nav>
-          </div>
+          <nav className="hidden items-center gap-1 lg:flex">
+            {navItems.map((item) => (
+              <NavLink key={item.to} to={item.to} className={linkClass}>
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
-          <div className="hidden md:flex items-center gap-3">
-            <div className="text-right leading-tight">
-              <div className="text-sm font-medium text-white">{user?.nama}</div>
-              <div className="text-xs text-blue-200">
-                {user?.role === 'owner' ? 'Pemilik UMKM' : 'Staf Gudang'}
+          <div className="hidden items-center gap-3 md:flex">
+            <div className="hidden text-right leading-tight xl:block">
+              <div className="text-sm font-semibold text-white">{user?.nama}</div>
+              <div className="text-[11px] text-slate-400">
+                {user?.role === 'owner' ? 'Pemilik toko' : 'Staf gudang'}
               </div>
             </div>
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3.5 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors cursor-pointer"
+              className="rounded-lg border border-red-400/20 bg-red-500/15 px-3.5 py-2 text-sm font-semibold text-red-200 hover:bg-red-500 hover:text-white"
             >
-              Logout
+              Keluar
             </button>
           </div>
 
           <button
             type="button"
             onClick={() => setMenuTerbuka((prev) => !prev)}
-            className="md:hidden px-3 py-2 rounded-lg bg-blue-800 text-sm font-medium cursor-pointer"
-            aria-label="Toggle menu navigasi"
+            className="rounded-lg border border-white/10 bg-white/10 px-3 py-2 text-sm font-semibold text-white hover:bg-white/15 lg:hidden"
+            aria-label="Buka menu navigasi"
           >
             {menuTerbuka ? 'Tutup' : 'Menu'}
           </button>
         </div>
 
         {menuTerbuka && (
-          <div className="md:hidden pb-4 pt-2 border-t border-blue-800 space-y-2">
-            <nav className="flex flex-col gap-1">
+          <div className="border-t border-white/10 pb-4 pt-3 lg:hidden">
+            <nav className="grid grid-cols-2 gap-1 sm:grid-cols-3">
               {navItems.map((item) => (
                 <NavLink
                   key={item.to}
@@ -88,16 +91,16 @@ function Navbar({ user }) {
                 </NavLink>
               ))}
             </nav>
-            <div className="pt-2 border-t border-blue-800 flex items-center justify-between">
-              <div className="text-xs text-blue-100">
-                <strong>{user?.nama}</strong> ({user?.role === 'owner' ? 'Pemilik UMKM' : 'Staf Gudang'})
+            <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
+              <div className="text-xs text-slate-300">
+                <strong>{user?.nama}</strong> · {user?.role === 'owner' ? 'Pemilik toko' : 'Staf gudang'}
               </div>
               <button
                 type="button"
                 onClick={handleLogout}
-                className="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-medium rounded-md cursor-pointer"
+                className="rounded-md bg-red-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-600"
               >
-                Logout
+                Keluar
               </button>
             </div>
           </div>
