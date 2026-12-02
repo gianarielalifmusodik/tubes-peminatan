@@ -28,7 +28,7 @@ router.get('/', verifikasiToken, async (req, res) => {
         sk.barang_id,
         b.nama_barang,
         b.satuan,
-        sk.jumlah_keluar,
+        sk.jumlah AS jumlah_keluar,
         sk.tanggal_keluar,
         sk.keterangan,
         sk.user_id,
@@ -88,7 +88,7 @@ router.post('/', verifikasiToken, async (req, res) => {
     }
 
     const [insertRes] = await conn.query(
-      `INSERT INTO stok_keluar (barang_id, user_id, jumlah_keluar, tanggal_keluar, keterangan)
+      `INSERT INTO stok_keluar (barang_id, user_id, jumlah, tanggal_keluar, keterangan)
        VALUES (?, ?, ?, ?, ?)`,
       [barangId, req.user.id, jumlah, tanggal, catatan]
     );

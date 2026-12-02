@@ -203,4 +203,4 @@ Menyimpan riwayat pengeluaran barang.
 | **Tahap 3** | Fitur 3 & 4: Manajemen Data Barang & Manajemen Data Supplier (Terpisah sesuai SRS) | Selesai |
 | **Tahap 4** | Fitur 5 & 6: Rekapan Mingguan & Pencatatan Stok Masuk / Keluar (Input Langsung) | Selesai |
 | **Tahap 5** | Fitur 7: Pemantauan Stok Real-time (Aman / Menipis / Habis + Pencarian) | Selesai |
-| **Tahap 6** | Fitur 8: Laporan Inventori (Chart.js + Unduh PDF & Excel) | Tahap Berikutnya |
+| **Tahap 6** | Fitur 8: Laporan Inventori (Chart.js + Unduh PDF & Excel) | Selesai |

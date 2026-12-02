@@ -2,17 +2,18 @@ import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { clearAuth } from '../services/api';
 
-const navItems = [
-  { to: '/dashboard', label: 'Dashboard' },
-  { to: '/barang', label: 'Data Barang' },
-  { to: '/supplier', label: 'Data Supplier' },
-  { to: '/transaksi-stok', label: 'Transaksi Stok' },
-  { to: '/pemantauan-stok', label: 'Pemantauan Stok' },
-];
-
 function Navbar({ user }) {
   const navigate = useNavigate();
   const [menuTerbuka, setMenuTerbuka] = useState(false);
+
+  const navItems = [
+    { to: '/dashboard', label: 'Dashboard' },
+    { to: '/barang', label: 'Data Barang' },
+    { to: '/supplier', label: 'Data Supplier' },
+    { to: '/transaksi-stok', label: 'Transaksi Stok' },
+    { to: '/pemantauan-stok', label: 'Pemantauan Stok' },
+    ...(user?.role === 'owner' ? [{ to: '/laporan', label: 'Laporan' }] : []),
+  ];
 
   const handleLogout = () => {
     clearAuth();

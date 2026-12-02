@@ -107,7 +107,7 @@ function Dashboard() {
         </section>
 
         {/* Menu Cepat */}
-        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
           <Link
             to="/barang"
             className="bg-white hover:bg-blue-50/50 border border-slate-200 hover:border-blue-300 rounded-xl p-5 shadow-sm transition-all flex flex-col justify-between"
@@ -163,6 +163,22 @@ function Dashboard() {
             </div>
             <span className="text-sm font-semibold text-indigo-700 mt-4">Buka modul →</span>
           </Link>
+
+          {isOwner && (
+            <Link
+              to="/laporan"
+              className="bg-white hover:bg-slate-100 border border-slate-200 hover:border-slate-400 rounded-xl p-5 shadow-sm transition-all flex flex-col justify-between"
+            >
+              <div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-slate-700">Analitik</div>
+                <h2 className="text-lg font-bold text-slate-900 mt-1">Laporan Inventori</h2>
+                <p className="text-sm text-slate-600 mt-1">
+                  Grafik Chart.js serta unduh laporan PDF & Excel.
+                </p>
+              </div>
+              <span className="text-sm font-semibold text-blue-900 mt-4">Buka modul →</span>
+            </Link>
+          )}
         </section>
 
         {/* Ringkasan Hak Akses */}
@@ -177,7 +193,7 @@ function Dashboard() {
               <li>Manajemen Data Supplier (Tambah, ubah, hapus, dan cari)</li>
               <li>Rekapan Mingguan & Pencatatan Stok Masuk / Stok Keluar</li>
               <li>Pemantauan Stok Real-time (Aman / Menipis / Habis)</li>
-              <li>Laporan Inventori dengan grafik & ekspor PDF/Excel (Tahap berikutnya)</li>
+              <li>Laporan Inventori dengan grafik Chart.js serta ekspor PDF & Excel</li>
             </ul>
           ) : (
             <ul className="list-disc list-inside space-y-1.5 text-sm text-slate-700">

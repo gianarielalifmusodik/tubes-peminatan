@@ -7,11 +7,23 @@ import Barang from './page/Barang';
 import Supplier from './page/Supplier';
 import TransaksiStok from './page/TransaksiStok';
 import PemantauanStok from './page/PemantauanStok';
+import Laporan from './page/Laporan';
 
 function ProtectedRoute({ children }) {
   const user = getStoredUser();
   if (!user) {
     return <Navigate to="/login" replace />;
+  }
+  return children;
+}
+
+function OwnerRoute({ children }) {
+  const user = getStoredUser();
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  if (user.role !== 'owner') {
+    return <Navigate to="/dashboard" replace />;
   }
   return children;
 }
@@ -83,6 +95,14 @@ function App() {
             <ProtectedRoute>
               <PemantauanStok />
             </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/laporan"
+          element={
+            <OwnerRoute>
+              <Laporan />
+            </OwnerRoute>
           }
         />
         <Route path="*" element={<Navigate to="/login" replace />} />
