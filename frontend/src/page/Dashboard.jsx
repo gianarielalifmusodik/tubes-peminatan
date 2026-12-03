@@ -95,7 +95,7 @@ function Dashboard() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         {/* Sambutan */}
         <section className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
-          <h1 className="text-2xl font-bold text-slate-900">
+          <h1 className="heading-gradient text-2xl font-extrabold">
             Dashboard {user.nama_usaha ? `— ${user.nama_usaha}` : 'GudangKu'}
           </h1>
           <p className="text-sm text-slate-600 mt-1">

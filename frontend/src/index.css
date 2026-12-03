@@ -2,18 +2,11 @@
 
 @theme {
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #2563eb;
-  --color-brand-700: #1d4ed8;
-  --color-brand-800: #1e40af;
-  --color-brand-900: #172554;
 }
 
 :root {
   font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-  color: #0f172a;
+  color: #1e293b;
   background: #f8fafc;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -21,71 +14,73 @@
   -moz-osx-font-smoothing: grayscale;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  min-width: 320px;
-  background: #f8fafc;
-}
-
-body {
-  min-width: 320px;
-  min-height: 100vh;
-  margin: 0;
-  background:
-    radial-gradient(circle at 0% 0%, rgba(219, 234, 254, 0.42), transparent 28rem),
-    #f8fafc;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid rgba(59, 130, 246, 0.35);
+* { box-sizing: border-box; }
+html, body { min-width: 320px; min-height: 100vh; margin: 0; background: #f8fafc; }
+button, input, select, textarea { font: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid rgb(37 99 235 / 0.35);
   outline-offset: 2px;
 }
+::selection { color: #1e293b; background: #bfdbfe; }
 
-::selection {
-  color: #172554;
-  background: #bfdbfe;
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border: 2px solid #f1f5f9; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Product palette tokens: canvas #F8FAFC, surfaces #FFFFFF, navy #0F172A, royal blue #2563EB. */
+.heading-gradient {
+  background: linear-gradient(110deg, #0f172a 0%, #1e40af 48%, #2563eb 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
 }
 
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+.heading-accent {
+  color: #1e40af;
 }
 
-::-webkit-scrollbar-track {
-  background: #f1f5f9;
+.brand-gradient {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
 }
 
-::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border: 2px solid #f1f5f9;
-  border-radius: 999px;
+.nav-active-gradient {
+  background: linear-gradient(90deg, #1e40af 0%, #2563eb 100%);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
-}
+/* End heading and action gradients. */
+
+/* Product palette tokens: canvas #F8FAFC, surfaces #FFFFFF, navy #0F172A, royal blue #2563EB. */
+.bg-blue-900 { background-color: #2563eb !important; }
+.bg-slate-950 { background-color: #0f172a !important; }
+.bg-slate-50 { background-color: #f8fafc !important; }
+.text-slate-900 { color: #1e293b !important; }
+.text-blue-900 { color: #1e293b !important; }
+.text-blue-800 { color: #2563eb !important; }
+.border-slate-200 { border-color: #e2e8f0 !important; }
+.border-slate-300 { border-color: #cbd5e1 !important; }
+.bg-slate-100 { background-color: #f1f5f9 !important; }
+.bg-white { background-color: #ffffff !important; }
 
 @media (prefers-reduced-motion: no-preference) {
-  a,
-  button,
-  input,
-  select,
-  textarea {
+  a, button, input, select, textarea {
     transition-duration: 160ms;
     transition-property: color, background-color, border-color, box-shadow, opacity, transform;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  html, body { color-scheme: light; }
+}
+
+#root { min-height: 100vh; }
+table { background-color: #ffffff; }
+input, select, textarea { background-color: #ffffff; }

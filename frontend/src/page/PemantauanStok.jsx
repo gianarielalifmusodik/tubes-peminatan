@@ -102,7 +102,7 @@ function PemantauanStok() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Pemantauan Stok Real-time</h1>
+            <h1 className="heading-gradient text-2xl font-extrabold">Pemantauan Stok Real-time</h1>
             <p className="text-sm text-slate-600 mt-0.5">
               Pantau status ketersediaan barang (Aman, Menipis, Habis) berdasarkan stok minimum.
             </p>

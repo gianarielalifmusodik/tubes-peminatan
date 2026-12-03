@@ -23,7 +23,7 @@ function Navbar({ user }) {
   const linkClass = ({ isActive }) =>
     `relative px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
       isActive
-        ? 'bg-white/14 text-white'
+        ? 'nav-active-gradient text-white shadow-md shadow-blue-950/30'
         : 'text-blue-100 hover:bg-white/10 hover:text-white'
     }`;
 
@@ -32,7 +32,7 @@ function Navbar({ user }) {
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-[4.5rem] items-center justify-between gap-5">
           <Link to="/dashboard" className="flex shrink-0 items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-blue-500 text-lg font-black text-white shadow-lg shadow-blue-500/25">
+            <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-800 text-lg font-black text-white shadow-lg shadow-blue-500/25">
               G
             </span>
             <span className="hidden leading-tight sm:block">

@@ -368,7 +368,7 @@ function Laporan() {
         {/* Header & Tombol Ekspor */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Laporan Inventori</h1>
+            <h1 className="heading-gradient text-2xl font-extrabold">Laporan Inventori</h1>
             <p className="text-sm text-slate-600 mt-0.5">
               Analitik pergerakan stok, grafik perbandingan, serta ekspor dokumen PDF dan Excel.
             </p>

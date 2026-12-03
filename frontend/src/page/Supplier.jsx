@@ -126,7 +126,7 @@ function Supplier() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">Manajemen Data Supplier</h1>
+            <h1 className="heading-gradient text-2xl font-extrabold">Manajemen Data Supplier</h1>
             <p className="text-sm text-slate-600 mt-0.5">
               {isOwner
                 ? 'Kelola pemasok barang, kontak person, nomor telepon, dan alamat.'
