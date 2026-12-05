@@ -62,14 +62,6 @@ function Dashboard() {
           <p className="mt-2 text-sm font-medium text-slate-500">{user.nama_usaha || '{Nama UMKM}'}</p>
         </header>
 
-        <nav className="overflow-x-auto rounded-2xl bg-slate-200/70 p-1.5">
-          <div className="flex min-w-max items-center justify-center gap-1">
-            {[
-              ['/barang', 'Data Barang'], ['/supplier', 'Data Supplier'], ['/transaksi-stok', 'Transaksi Stok'], ['/pemantauan-stok', 'Pemantauan Stok'], ...(user.role === 'owner' ? [['/laporan', 'Laporan Inventori']] : []),
-            ].map(([to, label]) => <Link key={to} to={to} className="rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-white hover:text-slate-900 hover:shadow-sm">{label}</Link>)}
-          </div>
-        </nav>
-
         {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
 
         <section className="grid grid-cols-2 gap-4 lg:grid-cols-4">
