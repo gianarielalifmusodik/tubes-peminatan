@@ -12,7 +12,12 @@ function Navbar({ user }) {
     { to: '/supplier', label: 'Supplier' },
     { to: '/transaksi-stok', label: 'Transaksi' },
     { to: '/pemantauan-stok', label: 'Stok' },
-    ...(user?.role === 'owner' ? [{ to: '/laporan', label: 'Laporan' }] : []),
+    ...(user?.role === 'owner'
+      ? [
+          { to: '/laporan', label: 'Laporan' },
+          { to: '/manajemen-staf', label: 'Manajemen Staf' },
+        ]
+      : []),
   ];
 
   const handleLogout = () => {
@@ -23,16 +28,16 @@ function Navbar({ user }) {
   const linkClass = ({ isActive }) =>
     `relative px-3 py-2 rounded-lg text-sm font-semibold transition-colors ${
       isActive
-        ? 'nav-active-gradient text-white shadow-md shadow-blue-950/30'
+        ? 'bg-[#1D9E75] text-white shadow-md shadow-emerald-950/30'
         : 'text-blue-100 hover:bg-white/10 hover:text-white'
     }`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-slate-950/95 text-white shadow-lg shadow-slate-950/10 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0F6E56]/95 text-white shadow-lg shadow-slate-950/10 backdrop-blur">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="flex h-[4.5rem] items-center justify-between gap-5">
           <Link to="/dashboard" className="flex shrink-0 items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-800 text-lg font-black text-white shadow-lg shadow-blue-500/25">
+            <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#1D9E75] to-[#0F6E56] text-lg font-black text-white shadow-lg shadow-emerald-900/25">
               G
             </span>
             <span className="hidden leading-tight sm:block">

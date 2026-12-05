@@ -39,11 +39,11 @@ function Register() {
   };
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-950 px-4 py-10">
-      <div className="absolute -left-24 -top-24 size-80 rounded-full bg-blue-600/25 blur-3xl" />
-      <div className="absolute -bottom-32 -right-24 size-96 rounded-full bg-cyan-500/15 blur-3xl" />
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-slate-50 px-4 py-10">
+      <div className="absolute -left-24 -top-24 size-80 rounded-full bg-emerald-600/20 blur-3xl" />
+      <div className="absolute -bottom-32 -right-24 size-96 rounded-full bg-emerald-500/10 blur-3xl" />
       <div className="relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl shadow-black/30">
-        <div className="bg-gradient-to-br from-blue-700 to-blue-950 px-7 py-7 text-white">
+        <div className="bg-gradient-to-br from-[#1D9E75] to-[#0F6E56] px-7 py-7 text-white">
           <div className="mb-5 grid size-11 place-items-center rounded-xl bg-white/15 text-xl font-black">G</div>
           <h1 className="text-2xl font-extrabold tracking-tight">Buat workspace baru</h1>
           <p className="mt-1 text-sm text-blue-100">Mulai kelola inventori toko dengan rapi</p>
@@ -69,7 +69,7 @@ function Register() {
                 onChange={handleChange}
                 required
                 placeholder="Nama lengkap pemilik"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/20 focus:border-[#1D9E75]"
               />
             </div>
 
@@ -85,7 +85,7 @@ function Register() {
                 onChange={handleChange}
                 required
                 placeholder="Contoh: Toko Berkah Jaya"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/20 focus:border-[#1D9E75]"
               />
             </div>
 
@@ -101,7 +101,7 @@ function Register() {
                 onChange={handleChange}
                 required
                 placeholder="nama@usaha.com"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/20 focus:border-[#1D9E75]"
               />
             </div>
 
@@ -118,14 +118,14 @@ function Register() {
                 minLength={6}
                 required
                 placeholder="Minimal 6 karakter"
-                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-800 focus:border-blue-800"
+                className="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-[#1D9E75]/20 focus:border-[#1D9E75]"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-2.5 px-4 bg-blue-900 hover:bg-blue-800 disabled:opacity-60 text-white font-semibold rounded-lg text-sm transition-colors cursor-pointer"
+              className="w-full py-2.5 px-4 bg-[#0F6E56] hover:bg-[#0B5945] disabled:opacity-60 text-white font-semibold rounded-lg text-sm transition-colors cursor-pointer"
             >
               {loading ? 'Memproses...' : 'Daftar Sekarang'}
             </button>
@@ -133,7 +133,7 @@ function Register() {
 
           <p className="mt-5 text-sm text-center text-slate-600">
             Sudah punya akun?{' '}
-            <Link to="/login" className="text-blue-800 hover:text-blue-900 font-semibold hover:underline">
+            <Link to="/login" className="text-[#0F6E56] hover:text-[#0B5945] font-semibold hover:underline">
               Login di sini
             </Link>
           </p>

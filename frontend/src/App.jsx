@@ -8,6 +8,7 @@ import Supplier from './page/Supplier';
 import TransaksiStok from './page/TransaksiStok';
 import PemantauanStok from './page/PemantauanStok';
 import Laporan from './page/Laporan';
+import ManajemenStaf from './page/ManajemenStaf';
 
 function ProtectedRoute({ children }) {
   const user = getStoredUser();
@@ -102,6 +103,14 @@ function App() {
           element={
             <OwnerRoute>
               <Laporan />
+            </OwnerRoute>
+          }
+        />
+        <Route
+          path="/manajemen-staf"
+          element={
+            <OwnerRoute>
+              <ManajemenStaf />
             </OwnerRoute>
           }
         />

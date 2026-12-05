@@ -30,7 +30,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Product palette tokens: canvas #F8FAFC, surfaces #FFFFFF, navy #0F172A, royal blue #2563EB. */
 .heading-gradient {
-  background: linear-gradient(110deg, #0f172a 0%, #1e40af 48%, #2563eb 100%);
+  background: linear-gradient(110deg, #0f6e56 0%, #167b5f 48%, #1d9e75 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -50,13 +50,37 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* End heading and action gradients. */
 
-/* Product palette tokens: canvas #F8FAFC, surfaces #FFFFFF, navy #0F172A, royal blue #2563EB. */
-.bg-blue-900 { background-color: #2563eb !important; }
-.bg-slate-950 { background-color: #0f172a !important; }
+/* Product palette: Emerald Gudang — emerald #0F6E56/#1D9E75, canvas #F8FAFC. */
+:root {
+  --gudang-emerald-deep: #0f6e56;
+  --gudang-emerald: #1d9e75;
+  --gudang-emerald-soft: #e8f5f0;
+  --gudang-ink: #1e293b;
+  --gudang-canvas: #f8fafc;
+}
+
+/* Product palette tokens: canvas #F8FAFC, surfaces #FFFFFF, emerald actions. */
+.bg-blue-900 { background-color: #0f6e56 !important; }
+.bg-slate-950 { background-color: #0f6e56 !important; }
+.bg-emerald-600 { background-color: #1d9e75 !important; }
+.bg-emerald-500 { background-color: #1d9e75 !important; }
+.bg-cyan-500 { background-color: #1d9e75 !important; }
+.text-emerald-950 { color: #0f6e56 !important; }
+.shadow-emerald-950\/10 { --tw-shadow-color: rgb(15 110 86 / 0.1) !important; }
+.shadow-emerald-950\/30 { --tw-shadow-color: rgb(15 110 86 / 0.3) !important; }
 .bg-slate-50 { background-color: #f8fafc !important; }
 .text-slate-900 { color: #1e293b !important; }
-.text-blue-900 { color: #1e293b !important; }
-.text-blue-800 { color: #2563eb !important; }
+.text-blue-900 { color: #0f6e56 !important; }
+.text-blue-800 { color: #0f6e56 !important; }
+.text-blue-700 { color: #0f6e56 !important; }
+.bg-blue-600 { background-color: #1d9e75 !important; }
+.bg-blue-700 { background-color: #0f6e56 !important; }
+.hover\\:bg-blue-700:hover { background-color: #0f6e56 !important; }
+.hover\\:bg-blue-800:hover { background-color: #0b5945 !important; }
+.bg-blue-100 { background-color: #e8f5f0 !important; }
+.text-blue-100 { color: #d3f1e6 !important; }
+.text-blue-200 { color: #b8e4d3 !important; }
+.border-blue-300 { border-color: #8fd3ba !important; }
 .border-slate-200 { border-color: #e2e8f0 !important; }
 .border-slate-300 { border-color: #cbd5e1 !important; }
 .bg-slate-100 { background-color: #f1f5f9 !important; }
@@ -82,5 +106,25 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 #root { min-height: 100vh; }
-table { background-color: #ffffff; }
+table { background-color: #ffffff; border-collapse: separate; border-spacing: 0; }
+thead th { background: #f1f5f9; color: #334155; font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
+tbody tr { border-color: #e2e8f0; }
+tbody tr:hover { background-color: #f8fafc; }
+td, th { vertical-align: middle; }
 input, select, textarea { background-color: #ffffff; }
+
+/* Consistent table shell used across inventory modules. */
+.overflow-x-auto { border-color: #e2e8f0; border-radius: 0.75rem; }
+.overflow-x-auto table th:first-child { border-top-left-radius: 0.75rem; }
+.overflow-x-auto table th:last-child { border-top-right-radius: 0.75rem; }
+
+/* Emerald action surfaces used by legacy blue/teal utility classes. */
+.bg-teal-700 { background-color: #0f6e56 !important; }
+.hover\\:bg-teal-800:hover { background-color: #0b5945 !important; }
+.text-teal-700 { color: #0f6e56 !important; }
+.bg-emerald-700 { background-color: #0f6e56 !important; }
+.hover\\:bg-emerald-800:hover { background-color: #0b5945 !important; }
+.text-emerald-700 { color: #0f6e56 !important; }
+.border-emerald-200 { border-color: #b8e4d3 !important; }
+.bg-emerald-50 { background-color: #e8f5f0 !important; }
+.text-emerald-800 { color: #0f6e56 !important; }

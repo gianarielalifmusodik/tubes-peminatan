@@ -14,6 +14,7 @@ const supplierRoutes = require('./routes/supplierRoutes');
 const stokMasukRoutes = require('./routes/stokMasukRoutes');
 const stokKeluarRoutes = require('./routes/stokKeluarRoutes');
 const laporanRoutes = require('./routes/laporanRoutes');
+const dashboardRoutes = require('./routes/dashboardRoutes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -46,6 +47,7 @@ app.use('/api/supplier', supplierRoutes);
 app.use('/api/stok-masuk', stokMasukRoutes);
 app.use('/api/stok-keluar', stokKeluarRoutes);
 app.use('/api/laporan', laporanRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 app.use('/api', (_req, res) => {
   res.status(404).json({ message: 'Endpoint API tidak ditemukan.' });
